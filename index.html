@@ -45,7 +45,7 @@ const productReferences = {
   cel: ["Celimax The Vita-A Retinal Shot Tightening Booster","https://lilabeauty.com.au/products/the-vita-a-retinal-shot-tightening-booster-15ml","https://cdn.shopify.com/s/files/1/0071/4653/7026/files/buy-celimax-the-vita-a-retinal-shot-tightening-booster-15ml-at-lila-beauty-korean-and-japanese-beauty-skin-care-471217.jpg?v=1737935387&width=320"]
 };
 function productReference(id, product) {
-  return productReferences[id] || (product.photo === 'device' ? productReferences.device : undefined);
+  return productReferences[id] || (id === 'torridenMask' ? productReferences.mask : undefined) || (id === 'caviarMask' ? productReferences.hydro : undefined) || (product.photo === 'device' ? productReferences.device : undefined);
 }
 function productImage(reference) {
   const [name, , url] = reference;
@@ -160,6 +160,193 @@ function createCareTimer(key, product, updates) {
   else showButton();
   return panel;
 }
-function makeSteps(){let a=calendar[date]||[[],[]],v=a[period==='am'?0:1].slice();if(data[date+'-sensitive'])v=[];if(period==='am')return ['water',...v.filter(x=>x==='mist'),'ha',...v.filter(x=>x!=='mist'),'light','eyes','spf','lip'];if(v.includes('cel'))return ['balm','clean','cream','cel','cream','lip'];return ['balm','clean',...(v.length?v:['ha']),'cream',...(v.includes('eyeRet')||v.includes('patch')?[]:['eyes']),'lip']}
-const originalRender=render;render=function(){clearInterval(ticker);originalRender();if(page==='Aujourd’hui'){let ids=makeSteps(),k=date+'-'+period,checked=data[k]||{},host=document.querySelector('#steps');host.replaceChildren();const timerUpdates=new Set();let progress=app.querySelector('progress'),count=progress.previousElementSibling;function refresh(){let n=ids.filter((id,i)=>checked[P[id].name+(ids.indexOf(id)!==i?' #'+i:'')]).length;progress.max=ids.length;progress.value=n;count.textContent=n+'/'+ids.length+' étapes'}ids.forEach((id,i)=>{let p=P[id],key=p.name+(ids.indexOf(id)!==i?' #'+i:''),row=document.createElement('div');row.className='product';let cb=document.createElement('input');cb.type='checkbox';cb.checked=!!checked[key];cb.onchange=()=>{checked[key]=cb.checked;data[k]=checked;save();refresh()};row.append(cb);const reference=productReference(id,p);if(reference)row.append(productImage(reference));let body=document.createElement('div'),b=document.createElement('b'),d=document.createElement('small');b.textContent=p.name;d.textContent=p.desc;body.append(b,d);row.append(body);if(p.minutes){row.classList.add('product-with-timer');row.append(createCareTimer(k+'-'+id+'-'+i,p,timerUpdates))}host.append(row)});refresh();ticker=setInterval(()=>timerUpdates.forEach(update=>update()),250);app.querySelector('section:last-child p').textContent='Si tension persistante, rougeurs ou inconfort : pause des nouveautés et de l’appareil. Le 10/12, deux nouveautés seulement si peau confortable et notice compatible : Booster loin des yeux, puis Some By Mi sur peau sèche. Rétinoïdes à éviter en cas de grossesse ou projet. Vérifier les contre-indications du X2. Durées des minuteurs indicatives, ajuster selon emballage.'}else if(page==='Planning'){app.innerHTML='<section><h2>Décembre 2026 – janvier 2027</h2></section>';let sec=app.firstChild;Object.entries(calendar).forEach(([k,v])=>{let p=document.createElement('p'),b=document.createElement('button');b.textContent=k.slice(8)+'/'+k.slice(5,7);b.onclick=()=>{date=k;page='Aujourd’hui';render()};p.append(b,document.createTextNode(' '+(v.flat().map(x=>P[x].name).join(' · ')||'Hydratation')));sec.append(p)})}else if(page==='Mes soins'){app.innerHTML='<section><h2>Mes soins ♡</h2></section>';Object.entries(P).forEach(([id,p])=>{let r=document.createElement('div');r.className='product';const reference=productReference(id,p);if(reference)r.append(productImage(reference));let d=document.createElement('div'),b=document.createElement('b'),sm=document.createElement('small');b.textContent=p.name;sm.textContent=p.desc;d.append(b,sm);if(reference){const caption=document.createElement('small'),link=document.createElement('a');link.textContent=reference[0];link.href=reference[1];caption.append(link);d.append(caption)}r.append(d);app.firstChild.append(r)})}};render();
+
+add('hyaluronateMask','Masque Mediheal Hyaluronate','Poser sur peau nettoyée et suivre la durée sur l’emballage. Retirer puis appliquer la crème.','',15);
+add('torridenMask','Masque Torriden DIVE-IN','Poser sur peau nettoyée et suivre la durée sur l’emballage. Retirer puis appliquer la crème.','',15);
+add('caviarMask','Biodance Rejuvenating Caviar PDRN Real Deep Mask','Poser selon l’emballage et suivre le temps de pose indiqué. Aucun mode Mask avec cet hydrogel.','',180);
+
+Object.assign(P.boost, {desc:'Niveau 1 · 5 min. Après le sérum hydratant compatible, faire glisser doucement en cercles ou vers l’extérieur.'});
+Object.assign(P.mc, {desc:'Niveau 1 · 5 min. Après un hydratant compatible qui assure une glisse suffisante, faire des mouvements ascendants selon le manuel X2.'});
+Object.assign(P.derma, {minutes:5, desc:'Niveau 1 · 5 min. Après un soin hydratant compatible. Suivre les zones et mouvements précis du manuel X2.'});
+Object.assign(P.air, {desc:'Niveau 1 · 5 min. Après nettoyage, sur peau parfaitement sèche, avant tout produit. Mouvements légers selon le manuel X2. Espacer les séances, deux au maximum par semaine dans ce planning. Éviter la peau irritée.'});
+Object.assign(P.dual, {minutes:5, desc:'Niveau 1 · 5 min. Après un hydratant compatible. Choisir dans AGE-R une combinaison proposée par le X2 qui vise l’hydratation et la fermeté, puis suivre les mouvements indiqués pour cette combinaison.'});
+Object.assign(P.maskmode, {minutes:10, desc:'Conditionnel · Niveau 1 · jusqu’à 10 min. Après la pose d’un masque tissu compatible et bien imprégné, faire glisser doucement selon le manuel X2. Respecter le cycle du mode et le temps de pose du masque. Réservé au tissu, hors hydrogels et patchs.'});
+P.red.desc = 'Appliquer à la main après le Medicube et avant les soins de finition. Éviter le contour des yeux. Utiliser le SPF le matin.';
+P.cel.desc = 'Le soir sur peau sèche, dans les zones et à la quantité indiquées sur la notice. Éviter le contour des yeux et les lèvres, puis hydrater. Aucun appareil, exfoliant ni autre rétinoïde ce soir-là.';
+P.eyeRet.desc = 'Conditionnel · Si déjà toléré et conforme à la notice. Appliquer le soir sur peau sèche, le long de l’os orbital, loin des cils et des paupières mobiles. Ne pas associer aux patchs rétinol.';
+P.patch.desc = 'Conditionnel · Si bien tolérés, poser selon le placement et la durée de la notice. Hydrater ensuite. Aucun autre rétinoïde ce soir-là, ni appareil sur les zones traitées.';
+P.peel.desc = 'Conditionnel · Sur peau confortable, utiliser après le nettoyage selon la notice, rincer puis hydrater. Séance exfoliante unique de la semaine, avec des jours sans Air Shot ni rétinal autour.';
+P.hydro.desc = 'Suivre la durée et les instructions de la référence sur l’emballage. Aucun mode Mask avec cet hydrogel.';
+P.tox.desc = 'Suivre les zones et la durée indiquées sur l’emballage. Aucun mode Mask sur les patchs.';
+
+const transition = {
+  '2026-12-10': [null, ['ha', 'boost', 'eyeRet']],
+  '2026-12-11': [['pdrn', 'boost'], ['blue', 'ha', 'mc']],
+  '2026-12-12': [['dalba', 'ha', 'boost'], ['air', 'pdrn']],
+  '2026-12-13': [['ha', 'boost'], ['coll', 'maskmode']],
+  '2026-12-14': [['ha', 'boost', 'red'], ['green', 'pdrn', 'mc']],
+  '2026-12-15': [['blue', 'ha', 'boost'], ['air', 'pdrn']],
+  '2026-12-16': [['ha', 'boost'], ['cel']],
+  '2026-12-17': [['mist', 'ha', 'boost'], ['pdrn']],
+  '2026-12-18': [['ha', 'boost', 'red'], ['patch']],
+  '2026-12-19': [['blue', 'pdrn', 'boost'], ['ha', 'derma']],
+  '2026-12-20': [['ha', 'boost'], ['pdrn', 'dual']]
+};
+
+const weekly = [
+  [['ha', 'mc'], ['ha', 'derma']],
+  [['blue', 'ha', 'boost', 'red'], ['pdrn', 'mc']],
+  [['mist', 'ha', 'boost'], ['air', 'pdrn']],
+  [['green', 'ha', 'boost', 'red'], []],
+  [['ha', 'boost'], ['cel']],
+  [['blue', 'ha', 'boost'], ['air', 'pdrn']],
+  [['dalba', 'ha', 'boost', 'red'], ['pdrn', 'dual']]
+];
+const wednesdayMasks = {
+  '2026-12-23': 'rose', '2026-12-30': 'coll', '2027-01-06': 'hyaluronateMask',
+  '2027-01-13': 'torridenMask', '2027-01-20': 'rose', '2027-01-27': 'coll'
+};
+const sundaySpecials = {
+  '2026-12-27': 'caviarMask', '2027-01-03': 'tox', '2027-01-10': 'hydro',
+  '2027-01-17': 'tox', '2027-01-24': 'hydro', '2027-01-31': 'mask'
+};
+const dermaSaturdays = new Set(['2026-12-26', '2027-01-09', '2027-01-23']);
+const exfoliationWeeks = {
+  '2027-01-03': 'peel', '2027-01-17': 'purple', '2027-01-31': 'peel'
+};
+const aiReminders = new Set(['2026-12-20', '2027-01-03', '2027-01-17', '2027-01-31']);
+const tissueMasks = new Set(['mask', 'rose', 'coll', 'hyaluronateMask', 'torridenMask']);
+const deviceModes = new Set(['boost', 'mc', 'air', 'maskmode', 'derma', 'dual']);
+const pausedOnSensitiveSkin = new Set([...deviceModes, 'red', 'cel', 'eyeRet', 'patch', 'peel', 'purple']);
+const sensitiveBasics = new Set(['water', 'balm', 'clean', 'ha', 'pdrn', 'eyes', 'light', 'cream', 'spf', 'lip']);
+const routineStart = '2026-12-10';
+const routineEnd = '2027-01-31';
+
+function shiftDate(day, amount) {
+  const utc = new Date(day + 'T00:00:00Z');
+  utc.setUTCDate(utc.getUTCDate() + amount);
+  return utc.toISOString().slice(0, 10);
+}
+
+function plannedDay(day) {
+  if (transition[day]) return transition[day];
+  const weekday = new Date(day + 'T00:00:00Z').getUTCDay();
+  const [morning, evening] = weekly[weekday].map(steps => [...steps]);
+  if (weekday === 1) evening.push('eyeRet');
+  if (weekday === 2 && day >= '2027-01-05') morning.push('red');
+  if (weekday === 3) {
+    evening.push(wednesdayMasks[day], 'maskmode');
+    if (day >= '2027-01-13') evening.push('eyeRet');
+  }
+  if (weekday === 5 && exfoliationWeeks[shiftDate(day, 2)] === 'peel') evening.shift();
+  if (weekday === 6) {
+    if (dermaSaturdays.has(day)) evening[1] = 'derma';
+    evening.push(day === '2026-12-26' || day === '2027-01-02' ||
+      day === '2027-01-09' || day === '2027-01-16' ||
+      day === '2027-01-23' || day === '2027-01-30' ? 'patch' : 'eyeRet');
+  }
+  if (weekday === 0) {
+    evening.splice(0, evening.length, sundaySpecials[day]);
+    if (exfoliationWeeks[day] === 'peel') morning.splice(0, morning.length, 'peel', 'ha');
+    if (day === '2027-01-24') morning.push('red');
+  }
+  return [morning, evening];
+}
+
+const savedRoutineKey = 'skincare-preserved-routines-v2';
+
+function preservedRoutines() {
+  const checkedPeriods = Object.keys(data).filter(key =>
+    /^\d{4}-\d{2}-\d{2}-(am|pm)$/.test(key) &&
+    data[key] && Object.values(data[key]).some(value => value === true));
+  try {
+    const saved = localStorage.getItem(savedRoutineKey);
+    if (saved !== null) return new Set(JSON.parse(saved));
+    localStorage.setItem(savedRoutineKey, JSON.stringify(checkedPeriods));
+  } catch (error) {
+    // The existing routine data can still be read when saving is unavailable.
+  }
+  return new Set(checkedPeriods);
+}
+
+const preservedPeriods = preservedRoutines();
+const planningDates = {...calendar};
+for (let day = routineStart; day <= routineEnd; day = shiftDate(day, 1)) {
+  planningDates[day] = plannedDay(day);
+}
+
+function legacySteps(day, session, sensitive) {
+  const routine = sensitive ? [[], []] : calendar[day] || [[], []];
+  const steps = routine[session === 'am' ? 0 : 1];
+  if (session === 'am') return ['water', ...steps.filter(id => id === 'mist'), 'ha', ...steps.filter(id => id !== 'mist'), 'light', 'eyes', 'spf', 'lip'];
+  if (steps.includes('cel')) return ['balm', 'clean', 'cream', 'cel', 'cream', 'lip'];
+  return ['balm', 'clean', ...(steps.length ? steps : ['ha']), 'cream', ...(steps.includes('eyeRet') || steps.includes('patch') ? [] : ['eyes']), 'lip'];
+}
+
+function routineSteps(day, session) {
+  const morning = session === 'am';
+  const sensitive = Boolean(data[day + '-sensitive']);
+  const scheduled = planningDates[day]?.[morning ? 0 : 1];
+  if (day < routineStart || day > routineEnd || !scheduled || preservedPeriods.has(day + '-' + session)) {
+    const steps = legacySteps(day, session, sensitive);
+    return sensitive ? steps.filter(id => !pausedOnSensitiveSkin.has(id)) : steps;
+  }
+  const plan = sensitive ? scheduled.filter(id => sensitiveBasics.has(id)) : scheduled;
+  const serum = plan.find(id => id === 'ha' || id === 'pdrn');
+  if (morning) return ['water', ...plan, ...(plan.includes('eyeRet') ? [] : ['eyes']), 'light', 'spf', 'lip'];
+  if (plan.includes('cel')) return ['balm', 'clean', 'cel', 'eyes', 'cream', 'lip'];
+  const hasMask = plan.some(id => tissueMasks.has(id) || id === 'hydro' || id === 'caviarMask');
+  const eveningPlan = serum || hasMask ? plan : ['ha', ...plan];
+  return ['balm', 'clean', ...eveningPlan, ...(plan.includes('eyeRet') || plan.includes('patch') ? [] : ['eyes']), 'cream', 'lip'];
+}
+
+function routineNotes(day, session) {
+  if (day < routineStart || day > routineEnd) return [];
+  const notes = [];
+  if (preservedPeriods.has(day + '-' + session) || (day === routineStart && session === 'am')) {
+    return ['Routine d’origine conservée pour cette période.'];
+  }
+  if (data[day + '-sensitive']) return ['Mode peau sensible actif. Reprendre progressivement une fois la peau confortable.'];
+  if (session === 'am' && aiReminders.has(day)) notes.push('Facultatif · AI Care+ : consulter les recommandations dans AGE-R.');
+  if (session === 'am' && exfoliationWeeks[day] === 'purple') notes.push('Pads Mediheal violets : référence et composition à confirmer. Garder la routine habituelle en attendant.');
+  if (session === 'am' && exfoliationWeeks[day] === 'peel') notes.push('Beplain facultatif si peau confortable. L’exfoliation remplace le MC et reste la seule de la semaine. Ne pas ajouter de deuxième soir de rétinal autour de cette séance.');
+  if (session === 'pm' && day >= '2027-01-11' && new Date(day + 'T00:00:00Z').getUTCDay() === 1 &&
+      exfoliationWeeks[shiftDate(day, -1)] !== 'peel' && exfoliationWeeks[shiftDate(day, 6)] !== 'peel') {
+    notes.push('Option si le rétinal du jeudi est bien toléré : remplacer toute la routine du soir par nettoyage doux, Celimax selon la notice, crème et lèvres. Sauter le MC et tout autre rétinoïde ce soir-là.');
+  }
+  return notes;
+}
+
+function stepInstructions(id, day, session, steps) {
+  const details = [P[id].desc];
+  const serum = steps.find(step => step === 'pdrn' || step === 'ha');
+  if (['boost', 'mc', 'derma', 'dual'].includes(id) && serum) {
+    details.push('Dans cette routine : après ' + P[serum].name + ', uniquement si la formule convient au mode et assure la glisse requise.');
+  }
+  const weekday = new Date(day + 'T00:00:00Z').getUTCDay();
+  if (id === 'boost' && session === 'am' && (day === '2026-12-17' || (day >= '2026-12-21' && day <= routineEnd && weekday === 5))) {
+    details.push('Conditionnel : uniquement si la peau est parfaitement confortable après le rétinal.');
+  }
+  if (id === 'air' && day >= '2026-12-21' && day <= routineEnd && weekday === 5) {
+    details.push('Conditionnel : seulement si la peau est parfaitement confortable. Sinon, récupération et hydratation seules.');
+  }
+  if (id === 'red' && day >= '2027-01-01' && (weekday === 2 || weekday === 0)) {
+    details.push('Ajout facultatif en janvier, uniquement si les applications habituelles sont bien tolérées.');
+  }
+  if (id === 'maskmode') {
+    const mask = steps.find(step => tissueMasks.has(step));
+    if (mask) details.push('Masque prévu : ' + stepLabel(mask, day) + '. Sauter le mode si la compatibilité n’est pas confirmée.');
+  }
+  return details.join(' ');
+}
+
+function stepLabel(id, day) {
+  if (day >= routineStart && day <= routineEnd) {
+    if (id === 'coll') return 'Masque Mediheal Collagen';
+    if (id === 'rose') return 'Masque Mediheal Rose PDRN';
+    if (id === 'tox') return 'Toxnfill Angle Cut Lifting Patch';
+  }
+  return P[id].name;
+}
+const originalRender=render;render=function(){clearInterval(ticker);originalRender();if(page==='Aujourd’hui'){let ids=routineSteps(date,period),k=date+'-'+period,checked=data[k]||{},host=document.querySelector('#steps');host.replaceChildren();const timerUpdates=new Set();let progress=app.querySelector('progress'),count=progress.previousElementSibling;function refresh(){let n=ids.filter((id,i)=>checked[P[id].name+(ids.indexOf(id)!==i?' #'+i:'')]).length;progress.max=ids.length;progress.value=n;count.textContent=n+'/'+ids.length+' étapes'}ids.forEach((id,i)=>{let p=P[id],key=p.name+(ids.indexOf(id)!==i?' #'+i:''),row=document.createElement('div');row.className='product';let cb=document.createElement('input');cb.type='checkbox';cb.checked=!!checked[key];cb.onchange=()=>{checked[key]=cb.checked;data[k]=checked;save();refresh()};row.append(cb);const reference=productReference(id,p);if(reference)row.append(productImage(reference));let body=document.createElement('div'),b=document.createElement('b'),d=document.createElement('small');b.textContent=stepLabel(id,date);d.textContent=stepInstructions(id,date,period,ids);body.append(b,d);row.append(body);if(p.minutes){row.classList.add('product-with-timer');row.append(createCareTimer(k+'-'+id+'-'+i,p,timerUpdates))}host.append(row)});refresh();ticker=setInterval(()=>timerUpdates.forEach(update=>update()),250);const advice=app.querySelector('section:last-child p');advice.textContent='En cas de rougeurs persistantes, brûlures, desquamation ou inconfort inhabituel, active le mode peau sensible. Pour le X2, éviter yeux, paupières, pomme d’Adam, zones lésées ou inflammées. Vérifier la notice, notamment en cas de grossesse, d’allaitement ou de dispositif médical électronique. Les durées sont indicatives et le niveau reste à 1. Éviter les rétinoïdes en cas de grossesse ou de projet de grossesse.';for(const note of routineNotes(date,period)){const line=document.createElement('p');line.textContent=note;advice.after(line)}}else if(page==='Planning'){app.innerHTML='<section><h2>Décembre 2026 – janvier 2027</h2></section>';let sec=app.firstChild;Object.keys(planningDates).sort().forEach(day=>{const line=document.createElement('p'),button=document.createElement('button');button.textContent=day.slice(8)+'/'+day.slice(5,7);button.onclick=()=>{date=day;page='Aujourd’hui';render()};line.append(button);for(const [session,label] of [['am','Matin'],['pm','Soir']]){const summary=document.createElement('small');const sensitive=data[day+'-sensitive'];const ids=routineSteps(day,session).filter(id=>!['water','balm','clean','eyes','cream','light','spf','lip'].includes(id));summary.textContent=label+' · '+(ids.map(id=>stepLabel(id,day)).join(' · ')||'Routine douce');if(sensitive)summary.textContent+=' · peau sensible';line.append(document.createElement('br'),summary)}sec.append(line)})}else if(page==='Mes soins'){app.innerHTML='<section><h2>Mes soins ♡</h2></section>';Object.entries(P).forEach(([id,p])=>{let r=document.createElement('div');r.className='product';const reference=productReference(id,p);if(reference)r.append(productImage(reference));let d=document.createElement('div'),b=document.createElement('b'),sm=document.createElement('small');b.textContent=p.name;sm.textContent=p.desc;d.append(b,sm);if(reference){const caption=document.createElement('small'),link=document.createElement('a');link.textContent=reference[0];link.href=reference[1];caption.append(link);d.append(caption)}r.append(d);app.firstChild.append(r)})}};render();
 </script></html>
