@@ -1,4 +1,22 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f9eaf0"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png"><title>My Skincare ♡</title><style>*{box-sizing:border-box}body{margin:0;background:#fcf1f5;color:#654253;font:16px -apple-system,BlinkMacSystemFont,Arial,sans-serif}main{max-width:560px;margin:auto;padding:28px 18px 90px}header{text-align:center;margin:16px 0 25px}h1{font: bold 38px Georgia;margin:8px}small{color:#946b80}button,input,textarea{font:inherit}button{border:0;border-radius:14px;padding:12px;background:#eed6e2;color:#654253;cursor:pointer}button.active{background:#a65d80;color:white}section{background:white;border-radius:22px;padding:20px;margin:15px 0;box-shadow:0 5px 25px #a65d8010}label.step{display:flex;align-items:center;gap:12px;padding:15px 0;border-bottom:1px solid #f5e6ed}input[type=checkbox]{width:23px;height:23px;accent-color:#a65d80}input:checked+span{text-decoration:line-through;color:#a38b97}progress{width:100%;accent-color:#a65d80}nav{position:fixed;bottom:0;left:0;right:0;background:#fff;padding:10px 8px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:5px}nav button{font-size:13px}textarea{width:100%;border:1px solid #e8cbd9;border-radius:12px;padding:12px;color:inherit}input[type=date]{border:1px solid #e8cbd9;padding:9px;border-radius:12px;color:inherit;background:white}h2{font-size:20px}p{line-height:1.5}.tabs{display:flex;gap:8px}.tabs button{flex:1}.product{display:flex;align-items:flex-start;gap:10px;padding:14px 0;border-bottom:1px solid #f5e6ed}.product img{width:82px;height:88px;flex-shrink:0;object-fit:contain;border-radius:10px;background:#fff}.product div{flex:1;min-width:0}.product a{color:inherit;text-underline-offset:2px}.product small{display:block;line-height:1.5;margin:5px 0}.product input{flex-shrink:0}.timer{font-size:13px;padding:8px;margin-top:5px}</style><main><header><small>YOUR DAILY BEAUTY RITUAL</small><h1>My Skincare ♡</h1><small>Un moment pour toi</small></header><div id="app"></div></main><nav id="nav"></nav><script>
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f9eaf0"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png"><title>My Skincare ♡</title><style>*{box-sizing:border-box}body{margin:0;background:#fcf1f5;color:#654253;font:16px -apple-system,BlinkMacSystemFont,Arial,sans-serif}main{max-width:560px;margin:auto;padding:28px 18px 90px}header{text-align:center;margin:16px 0 25px}h1{font: bold 38px Georgia;margin:8px}small{color:#946b80}button,input,textarea{font:inherit}button{border:0;border-radius:14px;padding:12px;background:#eed6e2;color:#654253;cursor:pointer}button.active{background:#a65d80;color:white}section{background:white;border-radius:22px;padding:20px;margin:15px 0;box-shadow:0 5px 25px #a65d8010}label.step{display:flex;align-items:center;gap:12px;padding:15px 0;border-bottom:1px solid #f5e6ed}input[type=checkbox]{width:23px;height:23px;accent-color:#a65d80}input:checked+span{text-decoration:line-through;color:#a38b97}progress{width:100%;accent-color:#a65d80}nav{position:fixed;bottom:0;left:0;right:0;background:#fff;padding:10px 8px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:5px}nav button{font-size:13px}textarea{width:100%;border:1px solid #e8cbd9;border-radius:12px;padding:12px;color:inherit}input[type=date]{border:1px solid #e8cbd9;padding:9px;border-radius:12px;color:inherit;background:white}h2{font-size:20px}p{line-height:1.5}.tabs{display:flex;gap:8px}.tabs button{flex:1}.product{display:flex;align-items:flex-start;gap:10px;padding:14px 0;border-bottom:1px solid #f5e6ed}.product img{width:82px;height:88px;flex-shrink:0;object-fit:contain;border-radius:10px;background:#fff}.product div{flex:1;min-width:0}.product a{color:inherit;text-underline-offset:2px}.product small{display:block;line-height:1.5;margin:5px 0}.product input{flex-shrink:0}
+.product-with-timer{flex-wrap:wrap}
+.product .care-timer{flex:0 0 100%;margin-top:2px;color:#654253}
+.care-timer button{min-height:44px;font-size:14px;font-weight:600}
+.care-timer .timer-open{padding:8px 14px;border:1px solid #e8cbd9;background:#fcf1f5;color:#793b5b}
+.timer-panel{padding:14px;border:1px solid #efd5e1;border-radius:16px;background:#fcf1f6}
+.timer-form label{display:block;font-weight:600}
+.timer-form input{width:100%;margin-top:7px;padding:9px 12px;border:1px solid #ddb5c9;border-radius:10px;background:white;color:inherit;min-height:44px}
+.timer-panel .timer-help{margin:0 0 10px;color:#795267}
+.timer-actions,.timer-readout{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.care-timer .timer-primary{background:#914569;color:white}
+.care-timer .timer-secondary{background:transparent;color:#793b5b}
+.timer-readout time{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.timer-track{display:block;height:7px;margin:6px 0 0;border:0;border-radius:9px;overflow:hidden;appearance:none;background:#ead4e0}
+.timer-track::-webkit-progress-bar{background:#ead4e0;border-radius:9px}
+.timer-track::-webkit-progress-value{background:#a65d80;border-radius:9px}
+.timer-track::-moz-progress-bar{background:#a65d80;border-radius:9px}
+.care-timer :focus-visible{outline:2px solid #914569;outline-offset:3px}
+</style><main><header><small>YOUR DAILY BEAUTY RITUAL</small><h1>My Skincare ♡</h1><small>Un moment pour toi</small></header><div id="app"></div></main><nav id="nav"></nav><script>
 const plan={6:['','Masque hydratant Torriden ou Mediheal'],7:['Brume Biodance',''],8:['','Sérum Anua PDRN'],9:['Brume Biodance','Masque Rose PDRN'],10:['','Contour des yeux Some By Mi au rétinol'],11:['',''],12:['','Brume D’Alba puis sérum Anua PDRN'],13:['','Masque collagène'],14:['Anua rouge niacinamide + TXA',''],15:['',''],16:['','Celimax rétinal'],17:['',''],18:['','Patchs Mediheal au rétinol']};const localDate=()=>{let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};let date=localDate(),period=new Date().getHours()<17?'am':'pm',page='Aujourd’hui';let data={};try{data=JSON.parse(localStorage.getItem('skincare-v1')||'{}')}catch(e){}const save=()=>{try{localStorage.setItem('skincare-v1',JSON.stringify(data))}catch(e){alert('Sauvegarde locale indisponible')}};const app=document.querySelector('#app');const nav=document.querySelector('#nav');function steps(){let d=date.startsWith('2026-12-')?plan[Number(date.slice(-2))]:null;let a=d?.[0]||'',b=d?.[1]||'';let sensitive=!!data[date+'-sensitive'];if(sensitive&&a.includes('TXA'))a='';if(sensitive&&/rétinol|rétinal/.test(b))b='';if(period==='am')return ['Rincer à l’eau tiède',...(a.includes('Brume')?[a]:[]),'Sérum Torriden Dive-In',...(a&&!a.includes('Brume')?[a]:[]),'Crème Aestura (riche si tiraillements)','Contour des yeux : Aestura','SPF50+ SKIN1004','Soin des lèvres Torriden'];let base=['Baume Banila Co si maquillage ou SPF tenace (facultatif)','Nettoyant Round Lab'];if(b.includes('Celimax'))return [...base,'Fine couche Aestura sur peau sèche','Celimax rétinal : petite quantité, éviter yeux et lèvres','Seconde couche Aestura','Soin des lèvres Torriden'];return [...base,...(b?[b]:['Sérum Torriden Dive-In']), 'Crème Aestura riche',...(/Some By Mi|Patchs/.test(b)?[]:['Contour des yeux : Aestura']),'Soin des lèvres Torriden']}
 function render(){nav.innerHTML=['Aujourd’hui','Planning','Mes soins','Suivi'].map(x=>`<button class="${page===x?'active':''}" data-page="${x}">${x}</button>`).join('');nav.querySelectorAll('button').forEach(x=>x.onclick=()=>{page=x.dataset.page;if(page==='Aujourd’hui')date=localDate();render()});if(page==='Aujourd’hui'){let s=steps(),k=date+'-'+period,checked=data[k]||{};app.innerHTML=`<div class="tabs"><button id="am" class="${period==='am'?'active':''}">☀ Matin</button><button id="pm" class="${period==='pm'?'active':''}">☾ Soir</button></div><section><input id="date" type="date" value="${date}"><h2>Ma routine</h2><small>${s.filter(x=>checked[x]).length}/${s.length} étapes</small><progress max="${s.length}" value="${s.filter(x=>checked[x]).length}"></progress><label class="step"><input id="sensitive" type="checkbox" ${data[date+'-sensitive']?'checked':''}><span>Ma peau tiraille ou est irritée (pause des actifs)</span></label><div id="steps"></div></section><section><b>♡ Conseil du jour</b><p>Les actifs sont facultatifs : attends une peau confortable avant de les introduire. Pas de rétinoïdes en cas de grossesse ou projet de grossesse. Après le 18 décembre, routine hydratante par défaut.</p></section>`;s.forEach(t=>{let l=document.createElement('label');l.className='step';let i=document.createElement('input');i.type='checkbox';i.checked=!!checked[t];i.onchange=()=>{checked[t]=i.checked;data[k]=checked;save();render()};let span=document.createElement('span');span.textContent=t;l.append(i,span);document.querySelector('#steps').append(l)});document.querySelector('#am').onclick=()=>{period='am';render()};document.querySelector('#pm').onclick=()=>{period='pm';render()};document.querySelector('#date').onchange=e=>{date=e.target.value||localDate();render()};document.querySelector('#sensitive').onchange=e=>{data[date+'-sensitive']=e.target.checked;save();render()}}else if(page==='Planning'){app.innerHTML='<section><h2>Décembre 2026</h2>'+Object.entries(plan).map(([d,a])=>`<p><button data-day="${d}">${d} déc.</button> ${a.filter(Boolean).join(' · ')||'Hydratation'}</p>`).join('')+'</section>';app.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{date='2026-12-'+b.dataset.day.padStart(2,'0');page='Aujourd’hui';render()})}else if(page==='Mes soins'){app.innerHTML='<section><h2>Mes essentiels</h2>'+[['Round Lab','Nettoyage doux à l’eau tiède.'],['Torriden Dive-In','Hydratation sur peau légèrement humide.'],['Aestura 365','Crème riche pour le confort, légère si suffisante.'],['SKIN1004 SPF50+','Dernière étape du matin.'],['Biodance / D’Alba','Brumes facultatives avant les sérums.'],['Anua PDRN','Sérum hydratant.'],['Anua rouge','Anti-taches, introduction progressive.'],['Some By Mi / Celimax / patchs Mediheal','Rétinoïdes : soirs séparés, uniquement si peau confortable.']].map(([a,b])=>`<p><b>${a}</b><br>${b}</p>`).join('')+'</section>'}else{app.innerHTML='<section><h2>Mon suivi</h2><p>Étapes cochées : '+Object.values(data).filter(x=>typeof x==='object'&&x).reduce((n,x)=>n+Object.values(x).filter(Boolean).length,0)+'</p><label>Notes du jour <textarea id="notes" rows="5"></textarea></label><small>Enregistrées uniquement sur cet appareil.</small></section>';let n=document.querySelector('#notes');n.value=data[date+'-notes']||'';n.oninput=()=>{data[date+'-notes']=n.value;save()}}}render();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script><script>
@@ -42,6 +60,106 @@ function productImage(reference) {
 const P={};function add(k,name,desc,photo='',minutes=0){P[k]={name,desc,photo,minutes}}
 add('water','Rincer à l’eau tiède','Sans nettoyant le matin si peau tendue.');add('balm','Baume Banila Co si maquillage ou SPF tenace (facultatif)','Une noisette sur peau sèche, masser, émulsionner et rincer.','other');add('clean','Nettoyant Round Lab','Une noisette sur peau humide, masser doucement puis rincer.','essentials');add('ha','Sérum Torriden Dive-In','2–3 gouttes sur peau légèrement humide.','serums');add('pdrn','Sérum Anua PDRN','2–3 gouttes, tapoter.','serums');add('red','Anua rouge niacinamide + TXA','2–3 gouttes, éviter yeux, puis crème et SPF.','serums');add('cream','Crème Aestura riche','Une noisette visage et cou.','essentials');add('light','Crème Aestura (riche si tiraillements)','Version légère si confortable, riche sinon.','essentials');add('eyes','Contour des yeux : Aestura','Petite quantité, loin des cils.','essentials');add('spf','SPF50+ SKIN1004','Couche généreuse visage, cou et oreilles. Renouveler selon exposition.','essentials');add('lip','Soin des lèvres Torriden','Fine couche.','essentials');add('mist','Brume Biodance','Vaporiser légèrement, yeux fermés, avant sérum. Facultatif.','mist');add('dalba','Brume D’Alba','Agiter, vaporiser yeux fermés avant crème.','dalba');add('blue','Pads Mediheal bleus','1 pad par zone, jusqu’à 3 (front et joues). Déposer sans frotter, durée à confirmer sur boîte.','pads',5);add('green','Pads Mediheal verts','1 pad par zone ciblée, sans frotter. Vérifier la durée sur la boîte.','pads',5);add('purple','Pads Mediheal violets','En attente : vérifier composition et notice avant utilisation.','pads');add('eyeRet','Contour des yeux Some By Mi au rétinol','Un grain de riz pour les deux yeux, peau sèche, os orbital, loin des cils.','retinol');add('cel','Celimax rétinal','Très petite quantité sur front sec, après fine couche de crème. Éviter yeux, lèvres et plis.','retinol');add('patch','Patchs Mediheal au rétinol','2 patchs sous les yeux, loin des cils. Durée selon boîte.','pads',20);add('mask','Masque hydratant Torriden ou Mediheal','1 masque tissu, retirer selon emballage, tapoter puis crème.','masks',15);add('rose','Masque Rose PDRN','1 masque, durée selon emballage, puis crème.','masks',15);add('coll','Masque collagène','1 masque, durée selon emballage, puis crème.','masks',15);add('hydro','Biodance hydrogel','1 masque, suivre la durée exacte de la référence.','special',180);add('tox','Patchs Toxnfill','Suivre zones et durée sur emballage.','special',20);add('peel','Beplain Peeling Gel','En attente de vérification de la notice et peau confortable.','other');add('boost','Medicube · Booster','Niveau 1, avec sérum hydratant compatible, mouvements doux. Éviter yeux et cou. Lire notice X2.', 'device',5);add('mc','Medicube · MC','Niveau 1, soin conducteur compatible selon notice X2. Éviter yeux et cou.','device',5);add('air','Medicube · Air Shot','Peau propre et sèche, niveau 1, uniquement selon notice X2.','device',5);add('maskmode','Medicube · Mask','Uniquement masque tissu compatible selon notice X2. Niveau 1.','device',5);add('derma','Medicube · Derma Shot','Mode à découvrir après vérification de la notice et tolérance.','device');add('dual','Medicube · Dual','Mode à découvrir après vérification de la notice et tolérance.','device');
 const schedule={5:[[],[]],6:[[],['mask']],7:[['mist'],[]],8:[[],['pdrn']],9:[['mist'],['rose']],10:[[],['ha','boost','eyeRet']],11:[[],[]],12:[[],['dalba','pdrn']],13:[[],['coll']],14:[['red'],[]],15:[[],['blue','ha']],16:[[],['cel']],17:[[],[]],18:[[],['patch']],19:[[],[]],20:[[],['ha','boost']],21:[[],['rose']],22:[[],['green','ha']],23:[[],[]],24:[[],['pdrn','boost']],25:[[],['hydro']],26:[[],[]],27:[[],['eyeRet']],28:[['red'],[]],29:[[],['ha','mc']],30:[[],['blue','pdrn']],31:[[],['coll']]};const calendar={};Object.entries(schedule).forEach(([n,v])=>calendar['2026-12-'+n.padStart(2,'0')]=v);for(let n=1;n<=31;n++){let w=new Date(2027,0,n).getDay();calendar['2027-01-'+String(n).padStart(2,'0')]=[w===1?['red']:[],w===1?[]:w===2?['cel']:w===3?[]:w===4?['ha',n<15?'boost':'mc']:w===5?['blue','pdrn']:w===6?[n%2?'eyeRet':'patch']:n===31?['tox']:n<10?['mask']:n<20?['mask','maskmode']:['hydro']];}
-const timerEnds={};let ticker;function makeSteps(){let a=calendar[date]||[[],[]],v=a[period==='am'?0:1].slice();if(data[date+'-sensitive'])v=[];if(period==='am')return ['water',...v.filter(x=>x==='mist'),'ha',...v.filter(x=>x!=='mist'),'light','eyes','spf','lip'];if(v.includes('cel'))return ['balm','clean','cream','cel','cream','lip'];return ['balm','clean',...(v.length?v:['ha']),'cream',...(v.includes('eyeRet')||v.includes('patch')?[]:['eyes']),'lip']}
-const originalRender=render;render=function(){clearInterval(ticker);originalRender();if(page==='Aujourd’hui'){let ids=makeSteps(),k=date+'-'+period,checked=data[k]||{},host=document.querySelector('#steps');host.replaceChildren();let progress=app.querySelector('progress'),count=progress.previousElementSibling;function refresh(){let n=ids.filter((id,i)=>checked[P[id].name+(ids.indexOf(id)!==i?' #'+i:'')]).length;progress.max=ids.length;progress.value=n;count.textContent=n+'/'+ids.length+' étapes'}ids.forEach((id,i)=>{let p=P[id],key=p.name+(ids.indexOf(id)!==i?' #'+i:''),row=document.createElement('div');row.className='product';let cb=document.createElement('input');cb.type='checkbox';cb.checked=!!checked[key];cb.onchange=()=>{checked[key]=cb.checked;data[k]=checked;save();refresh()};row.append(cb);const reference=productReference(id,p);if(reference)row.append(productImage(reference));let body=document.createElement('div'),b=document.createElement('b'),d=document.createElement('small');b.textContent=p.name;d.textContent=p.desc;body.append(b,d);row.append(body);if(p.minutes){let t=document.createElement('button'),tk=k+id;t.className='timer';t.dataset.timer=tk;t.dataset.default=p.minutes;t.textContent='Minuteur · '+p.minutes+' min';t.onclick=()=>{if(timerEnds[tk]>Date.now()){delete timerEnds[tk];t.textContent='Minuteur · '+p.minutes+' min';return}let m=prompt('Durée en minutes : confirmer selon la notice',p.minutes);if(m!==null&&Number(m)>0&&Number(m)<=600)timerEnds[tk]=Date.now()+Number(m)*60000};body.append(t)}host.append(row)});refresh();ticker=setInterval(()=>document.querySelectorAll('[data-timer]').forEach(t=>{let e=timerEnds[t.dataset.timer];if(!e)return;let n=Math.max(0,Math.ceil((e-Date.now())/1000));t.textContent=n?Math.floor(n/60)+':'+String(n%60).padStart(2,'0')+' · arrêter':'Temps écoulé ♡'}),250);app.querySelector('section:last-child p').textContent='Si tension persistante, rougeurs ou inconfort : pause des nouveautés et de l’appareil. Le 10/12, deux nouveautés seulement si peau confortable et notice compatible : Booster loin des yeux, puis Some By Mi sur peau sèche. Rétinoïdes à éviter en cas de grossesse ou projet. Vérifier les contre-indications du X2. Durées des minuteurs indicatives, ajuster selon emballage.'}else if(page==='Planning'){app.innerHTML='<section><h2>Décembre 2026 – janvier 2027</h2></section>';let sec=app.firstChild;Object.entries(calendar).forEach(([k,v])=>{let p=document.createElement('p'),b=document.createElement('button');b.textContent=k.slice(8)+'/'+k.slice(5,7);b.onclick=()=>{date=k;page='Aujourd’hui';render()};p.append(b,document.createTextNode(' '+(v.flat().map(x=>P[x].name).join(' · ')||'Hydratation')));sec.append(p)})}else if(page==='Mes soins'){app.innerHTML='<section><h2>Mes soins ♡</h2></section>';Object.entries(P).forEach(([id,p])=>{let r=document.createElement('div');r.className='product';const reference=productReference(id,p);if(reference)r.append(productImage(reference));let d=document.createElement('div'),b=document.createElement('b'),sm=document.createElement('small');b.textContent=p.name;sm.textContent=p.desc;d.append(b,sm);if(reference){const caption=document.createElement('small'),link=document.createElement('a');link.textContent=reference[0];link.href=reference[1];caption.append(link);d.append(caption)}r.append(d);app.firstChild.append(r)})}};render();
+
+const activeTimers = new Map();
+let ticker;
+
+function createCareTimer(key, product, updates) {
+  const panel = document.createElement('div');
+  panel.className = 'care-timer';
+  const minutesLabel = product.minutes + ' min';
+  let lastDuration = activeTimers.get(key)?.duration / 60000 || product.minutes;
+  let update;
+
+  function showButton(focus = false) {
+    updates.delete(update);
+    panel.innerHTML = '<button type="button" class="timer-open">Minuteur · ' + minutesLabel + '</button>';
+    const button = panel.firstElementChild;
+    button.addEventListener('click', showForm);
+    if (focus) button.focus();
+  }
+
+  function showForm() {
+    updates.delete(update);
+    panel.innerHTML = `
+      <form class="timer-panel timer-form">
+        <label>Durée en minutes <input type="number" min="0" max="600" step="any" inputmode="decimal" required></label>
+        <small class="timer-help">À ajuster selon la notice du produit.</small>
+        <div class="timer-actions">
+          <button type="button" class="timer-secondary">Annuler</button>
+          <button type="submit" class="timer-primary">Démarrer</button>
+        </div>
+      </form>`;
+    const form = panel.firstElementChild;
+    const input = form.querySelector('input');
+    input.value = lastDuration;
+    input.addEventListener('input', () => input.setCustomValidity(''));
+    form.querySelector('.timer-secondary').addEventListener('click', () => {
+      if (activeTimers.has(key)) showCountdown(true);
+      else showButton(true);
+    });
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      lastDuration = input.valueAsNumber;
+      const duration = lastDuration * 60000;
+      if (duration <= 0) {
+        input.setCustomValidity('Choisis une durée supérieure à zéro.');
+        input.reportValidity();
+        return;
+      }
+      activeTimers.set(key, {duration, endsAt: Date.now() + duration});
+      showCountdown(true);
+    });
+    input.focus();
+    input.select();
+  }
+
+  function showCountdown(focus = false) {
+    updates.delete(update);
+    const timer = activeTimers.get(key);
+    panel.innerHTML = `
+      <div class="timer-panel">
+        <small class="timer-help" role="status">Temps restant</small>
+        <div class="timer-readout">
+          <time role="timer" aria-label="Temps restant"></time>
+          <button type="button" class="timer-secondary">Arrêter</button>
+        </div>
+        <progress class="timer-track" aria-label="Progression du minuteur"></progress>
+      </div>`;
+    const status = panel.querySelector('[role="status"]');
+    const display = panel.querySelector('time');
+    const action = panel.querySelector('button');
+    const progress = panel.querySelector('progress');
+    progress.max = timer.duration;
+    let finished = false;
+    action.addEventListener('click', () => {
+      if (finished) showForm();
+      else {
+        activeTimers.delete(key);
+        showButton(true);
+      }
+    });
+    update = () => {
+      const remaining = Math.max(0, timer.endsAt - Date.now());
+      const seconds = Math.ceil(remaining / 1000);
+      display.textContent = Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
+      progress.value = timer.duration - remaining;
+      if (remaining === 0) {
+        finished = true;
+        status.textContent = 'Temps écoulé ♡';
+        action.textContent = 'Relancer';
+        updates.delete(update);
+      }
+    };
+    updates.add(update);
+    update();
+    if (focus) action.focus();
+  }
+
+  if (activeTimers.has(key)) showCountdown();
+  else showButton();
+  return panel;
+}
+function makeSteps(){let a=calendar[date]||[[],[]],v=a[period==='am'?0:1].slice();if(data[date+'-sensitive'])v=[];if(period==='am')return ['water',...v.filter(x=>x==='mist'),'ha',...v.filter(x=>x!=='mist'),'light','eyes','spf','lip'];if(v.includes('cel'))return ['balm','clean','cream','cel','cream','lip'];return ['balm','clean',...(v.length?v:['ha']),'cream',...(v.includes('eyeRet')||v.includes('patch')?[]:['eyes']),'lip']}
+const originalRender=render;render=function(){clearInterval(ticker);originalRender();if(page==='Aujourd’hui'){let ids=makeSteps(),k=date+'-'+period,checked=data[k]||{},host=document.querySelector('#steps');host.replaceChildren();const timerUpdates=new Set();let progress=app.querySelector('progress'),count=progress.previousElementSibling;function refresh(){let n=ids.filter((id,i)=>checked[P[id].name+(ids.indexOf(id)!==i?' #'+i:'')]).length;progress.max=ids.length;progress.value=n;count.textContent=n+'/'+ids.length+' étapes'}ids.forEach((id,i)=>{let p=P[id],key=p.name+(ids.indexOf(id)!==i?' #'+i:''),row=document.createElement('div');row.className='product';let cb=document.createElement('input');cb.type='checkbox';cb.checked=!!checked[key];cb.onchange=()=>{checked[key]=cb.checked;data[k]=checked;save();refresh()};row.append(cb);const reference=productReference(id,p);if(reference)row.append(productImage(reference));let body=document.createElement('div'),b=document.createElement('b'),d=document.createElement('small');b.textContent=p.name;d.textContent=p.desc;body.append(b,d);row.append(body);if(p.minutes){row.classList.add('product-with-timer');row.append(createCareTimer(k+'-'+id+'-'+i,p,timerUpdates))}host.append(row)});refresh();ticker=setInterval(()=>timerUpdates.forEach(update=>update()),250);app.querySelector('section:last-child p').textContent='Si tension persistante, rougeurs ou inconfort : pause des nouveautés et de l’appareil. Le 10/12, deux nouveautés seulement si peau confortable et notice compatible : Booster loin des yeux, puis Some By Mi sur peau sèche. Rétinoïdes à éviter en cas de grossesse ou projet. Vérifier les contre-indications du X2. Durées des minuteurs indicatives, ajuster selon emballage.'}else if(page==='Planning'){app.innerHTML='<section><h2>Décembre 2026 – janvier 2027</h2></section>';let sec=app.firstChild;Object.entries(calendar).forEach(([k,v])=>{let p=document.createElement('p'),b=document.createElement('button');b.textContent=k.slice(8)+'/'+k.slice(5,7);b.onclick=()=>{date=k;page='Aujourd’hui';render()};p.append(b,document.createTextNode(' '+(v.flat().map(x=>P[x].name).join(' · ')||'Hydratation')));sec.append(p)})}else if(page==='Mes soins'){app.innerHTML='<section><h2>Mes soins ♡</h2></section>';Object.entries(P).forEach(([id,p])=>{let r=document.createElement('div');r.className='product';const reference=productReference(id,p);if(reference)r.append(productImage(reference));let d=document.createElement('div'),b=document.createElement('b'),sm=document.createElement('small');b.textContent=p.name;sm.textContent=p.desc;d.append(b,sm);if(reference){const caption=document.createElement('small'),link=document.createElement('a');link.textContent=reference[0];link.href=reference[1];caption.append(link);d.append(caption)}r.append(d);app.firstChild.append(r)})}};render();
 </script></html>
